@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZ BATTLE | Bilimlar jangi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            QUIZ <span>BATTLE</span>
+        </div>
+
+        <nav>
+            <a href="#home">Bosh sahifa</a>
+            <a href="#features">Imkoniyatlar</a>
+            <a href="#about">Biz haqimizda</a>
+        </nav>
+
+        <button class="nav-button" onclick="showJoin()">O‘yinga qo‘shilish</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="tag">🎯 BILIMINGNI SINAB KO‘R!</div>
+
+                <h1>
+                    Bilimlar jangi
+                    <span>boshlanmoqda!</span>
+                </h1>
+
+                <p>
+                    Do‘stlaring bilan bellash, savollarga javob ber,
+                    ball to‘pla va bilimlar chempioniga aylan!
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="showJoin()">
+                        🚀 O‘yinga qo‘shilish
+                    </button>
+
+                    <button class="secondary-btn" onclick="showAdmin()">
+                        👑 O‘qituvchi paneli
+                    </button>
+                </div>
+
+                <div class="hero-info">
+                    <div>
+                        <strong>01</strong>
+                        <span>PIN orqali kirish</span>
+                    </div>
+                    <div>
+                        <strong>02</strong>
+                        <span>Jonli bellashuv</span>
+                    </div>
+                    <div>
+                        <strong>03</strong>
+                        <span>G‘olibni aniqlash</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="game-card">
+                    <div class="game-top">
+                        <span>⚡ QUIZ BATTLE</span>
+                        <span class="live">● LIVE</span>
+                    </div>
+
+                    <div class="trophy">🏆</div>
+                    <h2>Sen g‘olib bo‘la olasanmi?</h2>
+                    <p>Bilimingni namoyish et!</p>
+
+                    <div class="answer-grid">
+                        <div class="answer red">▲</div>
+                        <div class="answer blue">◆</div>
+                        <div class="answer yellow">●</div>
+                        <div class="answer green">■</div>
+                    </div>
+
+                    <div class="players">
+                        <span>👩‍🎓</span>
+                        <span>👨‍🎓</span>
+                        <span>👩‍💻</span>
+                        <span>👨‍💻</span>
+                        <small>+100 o‘yinchi</small>
+                    </div>
+                </div>
+
+                <div class="floating-star star-one">⭐</div>
+                <div class="floating-star star-two">💡</div>
+                <div class="floating-star star-three">🎮</div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="section-heading">
+                <span>IMKONIYATLAR</span>
+                <h2>O‘yin qanday ishlaydi?</h2>
+                <p>Bilim, tezlik va raqobat bir joyda!</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon purple">📝</div>
+                    <h3>Viktorina yaratish</h3>
+                    <p>O‘zingiz savollar tuzing va javob variantlarini belgilang.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon orange">🔑</div>
+                    <h3>PIN orqali kirish</h3>
+                    <p>Maxsus kod yordamida o‘yin xonasiga qo‘shiling.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">⚡</div>
+                    <h3>Jonli bellashuv</h3>
+                    <p>Boshqa o‘yinchilar bilan bir vaqtda bellashing.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon pink">🏆</div>
+                    <h3>Reyting jadvali</h3>
+                    <p>Ballaringizni kuzating va g‘oliblar qatoriga kiring.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="join-section" id="join">
+            <div>
+                <span>🎮 O‘YIN SIZNI KUTMOQDA</span>
+                <h2>Bellashuvga tayyormisiz?</h2>
+                <p>PIN-kodni kiriting va bilimlar jangiga qo‘shiling.</p>
+            </div>
+            <button onclick="showJoin()">O‘yinga kirish →</button>
+        </section>
+    </main>
+
+    <footer id="about">
+        <div class="logo">⚡ QUIZ <span>BATTLE</span></div>
+        <p>Bilim bilan g‘alaba sari!</p>
+        <small>© 2026 QUIZ BATTLE. Barcha huquqlar himoyalangan.</small>
+    </footer>
+
+    <div class="modal" id="joinModal">
+        <div class="modal-box">
+            <button class="close" onclick="closeModal()">×</button>
+            <div class="modal-icon">🎮</div>
+            <h2>O‘yinga qo‘shilish</h2>
+            <p>O‘qituvchi bergan PIN-kodni kiriting.</p>
+            <input type="text" id="playerPin" placeholder="6 xonali PIN-kod" maxlength="6">
+            <input type="text" id="playerName" placeholder="Ismingizni kiriting">
+            <button class="primary-btn full" onclick="joinGame()">O‘yinga kirish →</button>
+            <div id="joinMessage"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="adminModal">
+        <div class="modal-box">
+            <button class="close" onclick="closeModal()">×</button>
+            <div class="modal-icon">👑</div>
+            <h2>O‘qituvchi paneli</h2>
+            <p>Viktorinalarni boshqarish bo‘limi.</p>
+            <button class="primary-btn full" onclick="openAdmin()">Viktorina yaratish →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

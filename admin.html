@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZ BATTLE | O‘qituvchi paneli</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{min-height:100vh;background:#f4f5fb}
+.admin-container{max-width:950px;margin:35px auto;padding:20px}
+.panel{background:white;padding:25px;margin-bottom:22px;border-radius:18px;box-shadow:0 5px 25px #24204b10}
+h1,h2{color:#252344}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:9px;font:inherit;box-sizing:border-box}
+button{border:none;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:15px}
+.main-btn{background:#7655e8;color:white;width:100%}
+.delete-btn{background:#ed5365;color:white}
+.question-item{padding:15px;border:1px solid #eee;border-radius:10px;margin:12px 0}
+.question-item p{margin:7px 0}
+.pin-box{background:#f0edff;padding:20px;text-align:center;border-radius:12px;margin-top:15px}
+.pin-number{font-size:35px;font-weight:900;color:#7655e8;letter-spacing:7px}
+.muted{color:#777}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat-card{background:#f5f2ff;padding:18px;border-radius:13px;text-align:center}
+.stat-card strong{display:block;font-size:26px;color:#7655e8;margin-top:7px}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.podium-card{text-align:center;padding:18px 8px;border-radius:14px;background:#f5f5fa;border:1px solid #eee}
+.podium-card:first-child{background:#fff8df;border-color:#f0d36d}
+.podium-card .medal{font-size:35px}
+.podium-card strong{display:block;margin:8px 0;overflow-wrap:anywhere}
+.podium-card small{color:#777}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:15px;min-width:520px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #eee}
+th{background:#f0edff;color:#51409a}
+.rank{font-size:20px}
+@media(max-width:600px){
+.admin-container{padding:12px}
+.panel{padding:18px}
+.stats{grid-template-columns:1fr}
+.podium{gap:6px}
+.podium-card{padding:12px 5px;font-size:13px}
+th,td{padding:8px;font-size:13px}
+}
+
+/* QUIZ BATTLE — ADMIN PROFESSIONAL DESIGN */
+
+body {
+    background: linear-gradient(135deg, #f1efff, #f7f9ff, #fff5ed);
+    color: #252344;
+    font-family: 'Nunito', sans-serif;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 5px 25px #24204b10;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #7655e8;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #f0edff;
+}
+
+.admin-container {
+    max-width: 1050px;
+    margin: 40px auto;
+}
+
+.panel {
+    border: 1px solid #eeebfa;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 15px 45px #30205b10;
+    transition: 0.25s;
+}
+
+.panel h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.panel h2 {
+    font-size: 23px;
+    margin: 25px 0 15px;
+}
+
+.panel input,
+.panel select {
+    background: #fafaff;
+    border: 1.5px solid #e8e4f5;
+    border-radius: 12px;
+    padding: 15px;
+    transition: 0.2s;
+}
+
+.panel input:focus,
+.panel select:focus {
+    outline: none;
+    border-color: #7655e8;
+    box-shadow: 0 0 0 4px #7655e81c;
+    background: white;
+}
+
+.main-btn {
+    background: linear-gradient(120deg, #7655e8, #4388ed);
+    color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 7px 18px #7655e833;
+    transition: 0.25s;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px #7655e844;
+}
+
+.question-item {
+    background: #faf9ff;
+    border: 1px solid #eae6fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.question-item strong {
+    color: #30245e;
+    font-size: 17px;
+}
+
+.delete-btn {
+    background: #fff0f2;
+    color: #e34b63;
+    padding: 10px 17px;
+}
+
+.delete-btn:hover {
+    background: #ed5365;
+    color: white;
+}
+
+.pin-box {
+    background: linear-gradient(120deg, #eee9ff, #e9f2ff);
+    border: 1px solid #ddd4ff;
+    border-radius: 18px;
+}
+
+.pin-number {
+    color: #7655e8;
+    letter-spacing: 9px;
+}
+
+.stat-card {
+    border: 1px solid #e9e3ff;
+    background: linear-gradient(145deg, #f3efff, #f5f8ff);
+    border-radius: 17px;
+}
+
+.podium-card {
+    border-radius: 17px;
+    box-shadow: 0 7px 20px #24204b09;
+}
+
+table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #eeeaff;
+    color: #5941b0;
+}
+
+tr:hover td {
+    background: #faf8ff;
+}
+
+@media(max-width:600px) {
+    .admin-container {
+        margin: 15px auto;
+    }
+
+    .panel {
+        padding: 19px;
+        border-radius: 17px;
+    }
+
+    .panel h1 {
+        font-size: 25px;
+    }
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+<div class="logo">⚡ QUIZ <span>BATTLE</span></div>
+<a class="back-link" href="index.html">← Bosh sahifa</a>
+</header>
+
+<main class="admin-container">
+
+<section class="panel">
+<h1>👩‍🏫 O‘qituvchi paneli</h1>
+<p class="muted">Viktorina nomini kiriting va savollarni yarating.</p>
+
+<label>Viktorina nomi</label>
+<input id="quizTitle" type="text" placeholder="Viktorina nomi">
+
+<h2>➕ Yangi savol qo‘shish</h2>
+<h2>📊 Excel fayldan savollar yuklash</h2>
+<input type="file" id="excelFile" accept=".xlsx,.xls">
+<button class="main-btn" onclick="importExcel()">Excel fayldan yuklash</button>
+<p id="excelMessage" class="muted"></p>
+<label>Savol matni</label>
+<input id="questionInput" type="text" placeholder="Savolni kiriting">
+
+<label>A javob</label>
+<input id="answer0" type="text" placeholder="A javob">
+<label>B javob</label>
+<input id="answer1" type="text" placeholder="B javob">
+<label>C javob</label>
+<input id="answer2" type="text" placeholder="C javob">
+<label>D javob</label>
+<input id="answer3" type="text" placeholder="D javob">
+
+<label>To‘g‘ri javob</label>
+<select id="correctAnswer">
+<option value="0">A javob</option>
+<option value="1">B javob</option>
+<option value="2">C javob</option>
+<option value="3">D javob</option>
+</select>
+
+<button class="main-btn" onclick="addQuestion()">＋ Savolni qo‘shish</button>
+<p id="message" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>📋 Kiritilgan savollar</h2>
+<p id="questionCount" class="muted"></p>
+<div id="questionList"></div>
+<button class="main-btn" onclick="saveQuiz()">💾 Viktorina saqlash va PIN olish</button>
+
+<div id="pinBox" class="pin-box" hidden>
+<p>O‘quvchilarga beriladigan PIN-kod:</p>
+<div class="pin-number" id="pinNumber"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🏆 O‘quvchilar reytingi</h2>
+<p class="muted">O‘quvchilar natijasi yuqori foizdan pastga qarab saralanadi.</p>
+
+<div class="stats">
+<div class="stat-card">
+O‘yinchilar soni
+<strong id="playerCount">0</strong>
+</div>
+<div class="stat-card">
+Eng yuqori natija
+<strong id="bestScore">0%</strong>
+</div>
+<div class="stat-card">
+Jami urinishlar
+<strong id="attemptCount">0</strong>
+</div>
+</div>
+
+<div id="podium" class="podium"></div>
+<div id="rankingTable"></div>
+<button class="main-btn" onclick="exportResults()">
+    📥 Natijalarni Excelga yuklab olish
+</button>
+</section>
+
+</main>
+
+<script>
+const STORAGE_KEY="quizBattleData";
+const RESULTS_KEY="quizBattleResults";
+
+let savedData=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+let questions=savedData&&Array.isArray(savedData.questions)?savedData.questions:[];
+
+document.getElementById("quizTitle").value=savedData&&savedData.title?savedData.title:"";
+
+function showMessage(text){
+document.getElementById("message").textContent=text;
+}
+
+function addQuestion(){
+const question=document.getElementById("questionInput").value.trim();
+const answers=[0,1,2,3].map(i=>document.getElementById("answer"+i).value.trim());
+const correct=Number(document.getElementById("correctAnswer").value);
+
+if(!question||answers.some(a=>!a)){
+showMessage("Savol va barcha javoblarni kiriting!");
+return;
+}
+
+questions.push({question,answers,correct});
+document.getElementById("questionInput").value="";
+[0,1,2,3].forEach(i=>document.getElementById("answer"+i).value="");
+
+renderQuestions();
+showMessage("Savol qo‘shildi!");
+}
+
+function deleteQuestion(index){
+if(!confirm("Savolni o‘chirmoqchimisiz?"))return;
+questions.splice(index,1);
+renderQuestions();
+showMessage("Savol o‘chirildi. O‘zgarishni saqlang.");
+}
+function importExcel(){
+    const file = document.getElementById("excelFile").files[0];
+    const message = document.getElementById("excelMessage");
+
+    if(!file){
+        message.textContent = "Avval Excel faylni tanlang!";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+        try{
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, {type:"array"});
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, {
+                header:1,
+                defval:""
+            });
+
+            const imported = [];
+
+            rows.slice(1).forEach(row=>{
+                const question = String(row[0] ?? "").trim();
+                const answers = row.slice(1,5).map(v=>String(v ?? "").trim());
+                const letter = String(row[5] ?? "").trim().toUpperCase();
+                const correct = ["A","B","C","D"].indexOf(letter);
+
+                if(question && answers.every(Boolean) && correct !== -1){
+                    imported.push({
+                        question:question,
+                        answers:answers,
+                        correct:correct
+                    });
+                }
+            });
+
+            if(!imported.length){
+                message.textContent = "Savollar topilmadi. Excel ustunlarini tekshiring!";
+                return;
+            }
+
+            questions.push(...imported);
+            renderQuestions();
+
+            message.textContent = imported.length +
+                " ta savol qo‘shildi! Endi Viktorina saqlash tugmasini bosing.";
+
+        }catch(error){
+            message.textContent = "Excel faylni o‘qishda xatolik yuz berdi!";
+        }
+    };
+
+    reader.readAsArrayBuffer(file);
+}
+function editQuestion(index){
+    const item = questions[index];
+
+    const newQuestion = prompt("Savol matnini tahrirlang:", item.question);
+    if(newQuestion === null) return;
+
+    if(!newQuestion.trim()){
+        alert("Savol bo‘sh bo‘lmasin!");
+        return;
+    }
+
+    const answers = [];
+
+    for(let i = 0; i < 4; i++){
+        const answer = prompt(
+            "ABCD"[i] + " javobni tahrirlang:",
+            item.answers[i]
+        );
+
+        if(answer === null) return;
+
+        if(!answer.trim()){
+            alert("Javob bo‘sh bo‘lmasin!");
+            return;
+        }
+
+        answers.push(answer.trim());
+    }
+
+    const correctText = prompt(
+        "To‘g‘ri javob harfini kiriting (A, B, C yoki D):",
+        "ABCD"[Number(item.correct)]
+    );
+
+    if(correctText === null) return;
+
+    const correct = ["A","B","C","D"].indexOf(
+        correctText.trim().toUpperCase()
+    );
+
+    if(correct === -1){
+        alert("Faqat A, B, C yoki D kiriting!");
+        return;
+    }
+
+    questions[index] = {
+        question: newQuestion.trim(),
+        answers: answers,
+        correct: correct
+    };
+
+    renderQuestions();
+    showMessage("Savol tahrirlandi! O‘zgarishlarni saqlash uchun Viktorina saqlash tugmasini bosing.");
+}
+
+
+function renderQuestions(){
+    const list = document.getElementById("questionList");
+
+    document.getElementById("questionCount").textContent =
+        "Jami savollar: " + questions.length;
+
+    list.innerHTML = "";
+
+    if(!questions.length){
+        list.innerHTML = '<p class="muted">Hozircha savollar yo‘q.</p>';
+        return;
+    }
+
+    questions.forEach((item,index)=>{
+        const div = document.createElement("div");
+        div.className = "question-item";
+
+        const title = document.createElement("strong");
+        title.textContent = (index+1) + ". " + item.question;
+        div.appendChild(title);
+
+        item.answers.forEach((answer,i)=>{
+            const p = document.createElement("p");
+            p.textContent = "ABCD"[i] + ". " + answer;
+
+            if(i === Number(item.correct)){
+                p.style.color = "green";
+                p.style.fontWeight = "bold";
+            }
+
+            div.appendChild(p);
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.textContent = "✏️ Tahrirlash";
+        editBtn.onclick = () => editQuestion(index);
+        div.appendChild(editBtn);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.className = "delete-btn";
+        deleteBtn.textContent = "O‘chirish";
+        deleteBtn.onclick = () => deleteQuestion(index);
+        div.appendChild(deleteBtn);
+
+        list.appendChild(div);
+    });
+}
+
+
+function saveQuiz(){
+const title=document.getElementById("quizTitle").value.trim();
+
+if(!title){showMessage("Viktorina nomini kiriting!");return;}
+if(!questions.length){showMessage("Kamida bitta savol qo‘shing!");return;}
+
+const oldData=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+const pin=oldData&&oldData.pin?oldData.pin:generatePin();
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify({
+title,pin,questions
+}));
+
+document.getElementById("pinNumber").textContent=pin;
+document.getElementById("pinBox").hidden=false;
+showMessage("Viktorina muvaffaqiyatli saqlandi!");
+}
+
+function renderRanking(){
+const container=document.getElementById("rankingTable");
+const podium=document.getElementById("podium");
+let results=[];
+
+try{
+results=JSON.parse(localStorage.getItem(RESULTS_KEY)||"[]");
+if(!Array.isArray(results))results=[];
+}catch(e){results=[];}
+
+results.sort((a,b)=>{
+const percentA=a.total?Number(a.score)/Number(a.total):0;
+const percentB=b.total?Number(b.score)/Number(b.total):0;
+return percentB-percentA;
+});
+
+const uniquePlayers=new Set(results.map(r=>r.name||"O‘quvchi"));
+
+document.getElementById("playerCount").textContent=uniquePlayers.size;
+document.getElementById("attemptCount").textContent=results.length;
+
+const best=results.length&&results[0].total
+?Math.round(Number(results[0].score)/Number(results[0].total)*100):0;
+
+document.getElementById("bestScore").textContent=best+"%";
+
+podium.innerHTML="";
+container.innerHTML="";
+
+if(!results.length){
+podium.innerHTML='<p class="muted">Hozircha natijalar mavjud emas.</p>';
+container.innerHTML="";
+return;
+}
+
+const medals=["🥇","🥈","🥉"];
+
+results.slice(0,3).forEach((r,i)=>{
+const card=document.createElement("div");
+card.className="podium-card";
+
+const medal=document.createElement("div");
+medal.className="medal";
+medal.textContent=medals[i];
+
+const name=document.createElement("strong");
+name.textContent=r.name||"O‘quvchi";
+
+const score=document.createElement("div");
+score.textContent=(r.score||0)+" / "+(r.total||0)+" ball";
+
+const percent=document.createElement("small");
+percent.textContent=(r.total?Math.round(Number(r.score)/Number(r.total)*100):0)+"%";
+
+card.append(medal,name,score,percent);
+podium.appendChild(card);
+});
+
+const table=document.createElement("table");
+const thead=document.createElement("thead");
+thead.innerHTML="<tr><th>O‘rin</th><th>O‘quvchi</th><th>Ball</th><th>Natija</th><th>Sana</th></tr>";
+table.appendChild(thead);
+
+const tbody=document.createElement("tbody");
+
+results.forEach((r,i)=>{
+const tr=document.createElement("tr");
+
+const rank=document.createElement("td");
+rank.className="rank";
+rank.textContent=medals[i]||String(i+1);
+
+const name=document.createElement("td");
+name.textContent=r.name||"O‘quvchi";
+
+const score=document.createElement("td");
+score.textContent=(r.score||0)+" / "+(r.total||0);
+
+const percent=document.createElement("td");
+percent.textContent=(r.total?Math.round(Number(r.score)/Number(r.total)*100):0)+"%";
+
+const date=document.createElement("td");
+date.textContent=r.date||"—";
+
+tr.append(rank,name,score,percent,date);
+tbody.appendChild(tr);
+});
+
+table.appendChild(tbody);
+
+const wrap=document.createElement("div");
+wrap.className="table-wrap";
+wrap.appendChild(table);
+container.appendChild(wrap);
+}
+function exportResults(){
+    let results = [];
+
+    try{
+        results = JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]");
+        if(!Array.isArray(results)) results = [];
+    }catch(error){
+        alert("Natijalarni o‘qishda xatolik!");
+        return;
+    }
+
+    if(!results.length){
+        alert("Hozircha yuklab olish uchun natijalar yo‘q!");
+        return;
+    }
+
+    results.sort((a,b)=>{
+        const percentA = a.total ? Number(a.score)/Number(a.total) : 0;
+        const percentB = b.total ? Number(b.score)/Number(b.total) : 0;
+        return percentB - percentA;
+    });
+
+    const rows = [
+        ["O‘rin", "O‘quvchi", "Ball", "Jami savollar", "Natija", "Sana"]
+    ];
+
+    results.forEach((r,i)=>{
+        const percent = r.total
+            ? Math.round(Number(r.score)/Number(r.total)*100)
+            : 0;
+
+        rows.push([
+            i+1,
+            r.name || "O‘quvchi",
+            r.score || 0,
+            r.total || 0,
+            percent + "%",
+            r.date || "—"
+        ]);
+    });
+
+    const worksheet = XLSX.utils.aoa_to_sheet(rows);
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Natijalar");
+    XLSX.writeFile(workbook, "Quiz_Battle_Natijalar.xlsx");
+}
+renderQuestions();
+renderRanking();
+
+window.addEventListener("storage",e=>{
+if(e.key===RESULTS_KEY)renderRanking();
+});
+</script>
+</body>
+</html>
+

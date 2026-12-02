@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUIZ BATTLE | O‘yinchi</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { min-height: 100vh; }
+
+        .player-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .timer {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            color: #0878ed;
+        }
+
+        .answer-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .next-btn {
+            display: none;
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #0878ed;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="player-container">
+    <h1>QUIZ BATTLE</h1>
+
+    <div id="loginBox">
+        <h2>O‘yinga qo‘shilish</h2>
+        <input type="text" id="playerName" placeholder="Ismingizni kiriting">
+        <input type="text" id="pinInput" placeholder="6 xonali PIN-kod">
+        <button onclick="joinQuiz()">O‘yinga kirish</button>
+        <p id="loginMessage"></p>
+    </div>
+
+    <div id="quizBox" style="display:none;">
+        <h2 id="quizTitle"></h2>
+        <p id="questionNumber"></p>
+
+        <div class="timer" id="timerText">
+            ⏱️ Qolgan vaqt: 30 soniya
+        </div>
+
+        <h2 id="questionText"></h2>
+        <div id="answers"></div>
+
+        <p id="message"></p>
+
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            Keyingi savol
+        </button>
+    </div>
+
+    <div id="resultBox" style="display:none;">
+        <h2>O‘yin yakunlandi!</h2>
+        <h3 id="finalScore"></h3>
+        <p id="finalMessage"></p>
+    </div>
+</div>
+
+<script>
+let quiz = null;
+let playerName = "";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let timeLeft = 30;
+let timerInterval = null;
+let advanceTimeout = null;
+
+function joinQuiz() {
+    playerName = document.getElementById("playerName").value.trim();
+    const pin = document.getElementById("pinInput").value.trim();
+
+    const savedQuiz = localStorage.getItem("quizBattleData");
+
+    if (!playerName || !pin) {
+        document.getElementById("loginMessage").textContent =
+            "Ism va PIN-kodni kiriting!";
+        return;
+    }
+
+    if (!savedQuiz) {
+        document.getElementById("loginMessage").textContent =
+            "Hozircha viktorina mavjud emas!";
+        return;
+    }
+
+    quiz = JSON.parse(savedQuiz);
+
+    if (pin !== quiz.pin) {
+        document.getElementById("loginMessage").textContent =
+            "PIN-kod noto‘g‘ri!";
+        return;
+    }
+
+    if (!quiz.questions || quiz.questions.length === 0) {
+        document.getElementById("loginMessage").textContent =
+            "Viktorinada savollar yo‘q!";
+        return;
+    }
+
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("quizBox").style.display = "block";
+    document.getElementById("quizTitle").textContent =
+        quiz.title || "QUIZ BATTLE";
+
+    showQuestion();
+}
+
+function showQuestion() {
+    clearInterval(timerInterval);
+    clearTimeout(advanceTimeout);
+
+    if (currentQuestion >= quiz.questions.length) {
+        finishQuiz();
+        return;
+    }
+
+    answered = false;
+    timeLeft = 30;
+
+    document.getElementById("questionNumber").textContent =
+        `Savol ${currentQuestion + 1} / ${quiz.questions.length}`;
+
+    const q = quiz.questions[currentQuestion];
+
+    document.getElementById("questionText").textContent = q.question;
+    document.getElementById("message").textContent = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+
+    updateTimer();
+    startTimer();
+}
+
+function updateTimer() {
+    document.getElementById("timerText").textContent =
+        `⏱️ Qolgan vaqt: ${timeLeft} soniya`;
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timeExpired();
+        }
+    }, 1000);
+}
+
+function checkAnswer(selectedIndex) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timerInterval);
+
+    const q = quiz.questions[currentQuestion];
+    const buttons = document.querySelectorAll(".answer-btn");
+    const correctIndex = Number(q.correct);
+
+    buttons.forEach((btn, index) => {
+        btn.disabled = true;
+
+        if (index === correctIndex) {
+            btn.style.background = "#b7f7c1";
+        }
+    });
+
+    if (selectedIndex === correctIndex) {
+        score++;
+        document.getElementById("message").textContent =
+            "To‘g‘ri javob! +1 ball";
+    } else {
+        document.getElementById("message").textContent =
+            "Noto‘g‘ri javob!";
+    }
+
+    document.getElementById("nextBtn").style.display = "block";
+}
+
+function timeExpired() {
+    if (answered) return;
+
+    answered = true;
+
+    document.querySelectorAll(".answer-btn").forEach(btn => {
+        btn.disabled = true;
+    });
+
+    document.getElementById("timerText").textContent =
+        "⏰ Vaqt tugadi!";
+
+    document.getElementById("message").textContent =
+        "Bu savolga javob berilmadi.";
+
+    advanceTimeout = setTimeout(() => {
+        nextQuestion();
+    }, 1500);
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    clearInterval(timerInterval);
+    clearTimeout(advanceTimeout);
+
+    currentQuestion++;
+    showQuestion();
+}
+
+function finishQuiz() {
+    clearInterval(timerInterval);
+    clearTimeout(advanceTimeout);
+
+    document.getElementById("quizBox").style.display = "none";
+    document.getElementById("resultBox").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        `Natijangiz: ${score} / ${quiz.questions.length}`;
+
+    document.getElementById("finalMessage").textContent =
+        `Rahmat, ${playerName}!`;
+
+    const results = JSON.parse(
+        localStorage.getItem("quizBattleResults") || "[]"
+    );
+
+    results.push({
+        name: playerName,
+        score: score,
+        total: quiz.questions.length,
+        date: new Date().toLocaleString("uz-UZ")
+    });
+
+    localStorage.setItem("quizBattleResults", JSON.stringify(results));
+}
+</script>
+
+</body>
+</html>
