@@ -35,7 +35,7 @@ function joinGame() {
 }
 
 function openAdmin() {
-    alert("O‘qituvchi paneli keyingi bosqichda ishga tushiriladi!");
+    window.location.href = "admin.html";
 }
 
 window.addEventListener("click", function(event) {
